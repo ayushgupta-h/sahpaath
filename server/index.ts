@@ -82,8 +82,10 @@ const bind = process.env.SAHPAATH_BIND || "127.0.0.1";
 // DNS name or a custom domain. Loopback is always accepted; anything not
 // listed is refused, keeping the DNS-rebinding protection intact.
 const publicHosts = new Set(
-  (process.env.SAHPAATH_PUBLIC_HOSTS || "")
-    .split(",")
+  [
+    ...(process.env.SAHPAATH_PUBLIC_HOSTS || "").split(","),
+    process.env.RENDER_EXTERNAL_HOSTNAME || "",
+  ]
     .map((v) => v.trim().toLowerCase())
     .filter(Boolean),
 );

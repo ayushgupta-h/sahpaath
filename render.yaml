@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: sahpaath-backend
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    region: singapore
+    branch: main
+    healthCheckPath: /health
+    envVars:
+      - key: SAHPAATH_BIND
+        value: 0.0.0.0
+      - key: SAHPAATH_STORE
+        value: sqlite
+      - key: SAHPAATH_DATA_DIR
+        value: /data
+      - key: SAHPAATH_SEED_SAMPLES
+        value: "1"
+      - key: SAHPAATH_LOG_LEVEL
+        value: info
+      - key: SAHPAATH_TEACHER_PASSWORD
+        sync: false
+      - key: SAHPAATH_UPLOAD_TOKEN_SECRET
+        generateValue: true
+      - key: SAHPAATH_TRUSTED_ORIGIN_HOSTS
+        sync: false
