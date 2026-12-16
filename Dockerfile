@@ -30,6 +30,7 @@ RUN npm run build
 FROM public.ecr.aws/docker/library/node:24-bookworm-slim
 ENV NODE_ENV=production \
     PORT=3000 \
+    SAHPAATH_BIND=0.0.0.0 \
     SAHPAATH_DATA_DIR=/data
 WORKDIR /app
 

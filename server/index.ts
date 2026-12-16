@@ -77,7 +77,7 @@ const production = process.argv.includes("--production");
 const port = Number(process.env.PORT || 5173);
 // Bind address: loopback for local development; containers set SAHPAATH_BIND=0.0.0.0
 // so the platform load balancer can reach the server.
-const bind = process.env.SAHPAATH_BIND || "127.0.0.1";
+const bind = process.env.SAHPAATH_BIND || (process.env.RENDER ? "0.0.0.0" : "127.0.0.1");
 // Extra Host headers to accept in production (comma-separated), e.g. the ALB
 // DNS name or a custom domain. Loopback is always accepted; anything not
 // listed is refused, keeping the DNS-rebinding protection intact.
